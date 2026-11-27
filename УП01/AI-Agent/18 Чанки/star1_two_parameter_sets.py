@@ -5,11 +5,12 @@
 """
 
 from pathlib import Path
+from typing import List
 
 from chunking import split_with_overlap
 
 
-def collect_chunks(chunk_size: int, overlap: int) -> list[dict]:
+def collect_chunks(chunk_size: int, overlap: int) -> List[dict]:
     """Собирает чанки всего корпуса для заданных параметров."""
     all_chunks = []
     for file_path in sorted(Path("normalized").glob("*.txt")):

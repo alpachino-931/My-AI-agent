@@ -1,7 +1,9 @@
 """Функции разбиения текста на чанки для дня 18."""
 
+from typing import List
 
-def split_into_chunks(text: str, chunk_size: int) -> list[str]:
+
+def split_into_chunks(text: str, chunk_size: int) -> List[str]:
     """Простое разбиение по символам без перекрытия."""
     if chunk_size <= 0:
         raise ValueError("chunk_size должен быть больше 0")
@@ -16,7 +18,7 @@ def split_with_overlap(
     chunk_size: int,
     overlap: int,
     minimum_length: int = 30,
-) -> list[str]:
+) -> List[str]:
     """Разбиение с перекрытием, обрезкой краёв и отбрасыванием коротких чанков."""
     if chunk_size <= 0:
         raise ValueError("chunk_size должен быть больше 0")

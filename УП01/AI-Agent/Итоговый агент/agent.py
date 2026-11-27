@@ -18,6 +18,7 @@ import logging
 import os
 import sys
 from pathlib import Path
+from typing import List
 
 from dotenv import load_dotenv
 from gigachat import GigaChat
@@ -44,24 +45,24 @@ SYSTEM_PROMPT = (
     "что в базе знаний нет подходящей информации, и не придумывай факты."
 )
 
+file_handler = logging.FileHandler(LOG_FILE, encoding="utf-8")
+file_handler.setFormatter(logging.Formatter("%(asctime)s - %(levelname)s - %(message)s"))
 logging.basicConfig(
-    filename=LOG_FILE,
     level=logging.INFO,
-    format="%(asctime)s - %(levelname)s - %(message)s",
-    encoding="utf-8",
+    handlers=[file_handler],
     force=True,
 )
 logging.getLogger("httpx").setLevel(logging.WARNING)
 
 
-def trim_history(history: list[ChatMessage], max_pairs: int = MAX_PAIRS) -> list[ChatMessage]:
+def trim_history(history: List[ChatMessage], max_pairs: int = MAX_PAIRS) -> List[ChatMessage]:
     """Оставляет системную инструкцию и последние max_pairs обменов."""
     system = history[0]
     dialogue = history[1:]
     return [system] + dialogue[-max_pairs * 2:]
 
 
-def build_context(results: list[dict]) -> str:
+def build_context(results: List[dict]) -> str:
     """Собирает найденные чанки в текст с номерами источников."""
     parts = []
     for number, item in enumerate(results, start=1):
@@ -72,7 +73,7 @@ def build_context(results: list[dict]) -> str:
     return "\n\n".join(parts)
 
 
-def show_history(history: list[ChatMessage]) -> None:
+def show_history(history: List[ChatMessage]) -> None:
     """Показывает роли сообщений без полного текста."""
     print(f"Сообщений в истории: {len(history)}")
     for number, message in enumerate(history):

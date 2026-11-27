@@ -10,13 +10,15 @@
 тестовый текст «Тестовый ответ без API».
 """
 
+from typing import List
+
 from gigachat.models import ChatMessage
 from prompts import SYSTEM_PROMPT
 
 MAX_PAIRS = 3
 
 
-def show_history(messages: list[ChatMessage], title: str) -> None:
+def show_history(messages: List[ChatMessage], title: str) -> None:
     """Печатает длину списка и роли сообщений по порядку."""
     print(f"\n{title}")
     print(f"Длина messages: {len(messages)}")
@@ -32,7 +34,7 @@ def message_text(message: ChatMessage) -> str:
     return "".join(part.text or "" for part in content)
 
 
-def trim_history(messages: list[ChatMessage], max_pairs: int = MAX_PAIRS) -> list[ChatMessage]:
+def trim_history(messages: List[ChatMessage], max_pairs: int = MAX_PAIRS) -> List[ChatMessage]:
     """Оставляет system и последние max_pairs полных обменов."""
     limit = 1 + 2 * max_pairs
     if len(messages) <= limit:

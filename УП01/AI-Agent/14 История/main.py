@@ -11,6 +11,7 @@
 
 import os
 from pathlib import Path
+from typing import List
 
 from dotenv import load_dotenv
 from gigachat import GigaChat
@@ -30,7 +31,7 @@ key = os.getenv("GIGACHAT_CREDENTIALS")
 scope = os.getenv("GIGACHAT_SCOPE")
 
 
-def trim_history(history: list[ChatMessage], max_pairs: int = MAX_PAIRS) -> list[ChatMessage]:
+def trim_history(history: List[ChatMessage], max_pairs: int = MAX_PAIRS) -> List[ChatMessage]:
     """Оставляет system и последние max_pairs полных обменов user/assistant."""
     limit = 1 + 2 * max_pairs
     if len(history) <= limit:
@@ -38,7 +39,7 @@ def trim_history(history: list[ChatMessage], max_pairs: int = MAX_PAIRS) -> list
     return [history[0]] + history[-2 * max_pairs:]
 
 
-def show_history(history: list[ChatMessage]) -> None:
+def show_history(history: List[ChatMessage]) -> None:
     """Показывает размер истории и роли сообщений, не меняя список."""
     print(f"Сообщений в истории: {len(history)}")
     for number, message in enumerate(history, start=1):

@@ -1,8 +1,10 @@
-.venv/
 .env
+.env.*
+!.env.example
+.venv/
+venv/
 __pycache__/
 *.pyc
+.pytest_cache/
+.DS_Store
 *.log
-!15 Ошибки и Pydantic/app.log
-.vscode/
-*.docx

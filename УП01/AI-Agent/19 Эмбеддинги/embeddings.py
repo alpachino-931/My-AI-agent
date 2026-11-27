@@ -12,6 +12,7 @@ import hashlib
 import re
 import sys
 from pathlib import Path
+from typing import Dict, List
 
 import numpy as np
 
@@ -28,9 +29,9 @@ class HashEmbedder:
         self.dimension = dimension
 
     @staticmethod
-    def _features(text: str) -> dict[str, float]:
+    def _features(text: str) -> Dict[str, float]:
         text = text.lower().replace("ё", "е")
-        features: dict[str, float] = {}
+        features: Dict[str, float] = {}
 
         for token in _WORD_RE.findall(text):
             key = "w:" + token
@@ -124,7 +125,7 @@ def cosine_similarity(vector_a, vector_b) -> float:
     return float(Embedder.similarity(vector_a, vector_b)[0][0])
 
 
-def load_chunks(chunks_dir: str = "chunks", summary_file: str = "chunks_summary.csv") -> list[dict]:
+def load_chunks(chunks_dir: str = "chunks", summary_file: str = "chunks_summary.csv") -> List[dict]:
     """Читает чанки Дня 18 по CSV-сводке source / chunk_id / length."""
     chunks_path = Path(chunks_dir)
     summary_path = Path(summary_file)
@@ -158,7 +159,7 @@ def load_chunks(chunks_dir: str = "chunks", summary_file: str = "chunks_summary.
     return chunks
 
 
-def ask_questions(default_questions: list[str]) -> list[str]:
+def ask_questions(default_questions: List[str]) -> List[str]:
     """Спрашивает вопросы через input(); без терминала берёт готовые."""
     if not sys.stdin.isatty():
         print("Интерактивный ввод недоступен: используются готовые вопросы.")
@@ -174,8 +175,8 @@ def ask_questions(default_questions: list[str]) -> list[str]:
     return questions
 
 
-def search(embedder: Embedder, chunks: list[dict], chunk_embeddings, question: str,
-           top_k: int = 1) -> list[dict]:
+def search(embedder: Embedder, chunks: List[dict], chunk_embeddings, question: str,
+           top_k: int = 1) -> List[dict]:
     """Возвращает top_k чанков, отсортированных по убыванию сходства."""
     query_embedding = embedder.encode(question)
     scores = embedder.similarity(query_embedding, chunk_embeddings)[0].tolist()
