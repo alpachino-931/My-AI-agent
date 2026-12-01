@@ -50,6 +50,8 @@ GIGACHAT_CREDENTIALS=ваш_ключ_в_base64
 GIGACHAT_SCOPE=GIGACHAT_API_PERS
 ```
 
+Ключ я получил в личном кабинете Sber, затем закодировал пару client_id и client_secret в base64. Переменные нужно записать в две отдельные строки, иначе API вернет ошибку 400.
+
 Сертификат для API находится по пути:
 
 ```
