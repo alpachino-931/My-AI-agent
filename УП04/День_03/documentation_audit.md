@@ -39,9 +39,10 @@ cd УП01/AI-Agent
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python "Итоговый агент/agent.py"
 .venv/bin/python "19 Эмбеддинги/final_day19.py"
+ssh -p 2222 luchaev@127.0.0.1
 ```
 
-Проверено 26.11.2026 на MOS Desktop 12, Python 3.8.13.
+Проверено 26.11.2026 на MOS Desktop 12, Python 3.8.13. Дополнительно проверено подключение к ВМ luchaev по SSH, Ubuntu 24.04.5 LTS, Python 3.12.3.
 
 ## Можно ли запустить проект по инструкции
 
