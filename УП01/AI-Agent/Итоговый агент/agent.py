@@ -56,7 +56,7 @@ def main() -> None:
     scope = os.getenv("GIGACHAT_SCOPE")
     if not key:
         logging.error("Не найден GIGACHAT_CREDENTIALS")
-        print("Не найден ключ API. Проверьте файл .env в корне проекта.")
+        print("Не найден ключ API. Проверьте файл .env рядом с .env.example в папке AI-Agent.")
         sys.exit(1)
 
     print("Итоговый ИИ-агент: поиск ошибок в коде.")
