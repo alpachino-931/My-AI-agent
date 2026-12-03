@@ -4,7 +4,7 @@
 
 ## Состояние репозитория
 
-Ветка `main` и ветка `final-practice` указывают на коммит `3fec928` с сообщением "Working RAG agent". В проекте есть `Dockerfile`, `.dockerignore`, `compose.yaml`, `requirements.txt`, `knowledge/*.txt`, `store.py`, `rag.py`, `tools.py`, `check_models.py` и сертификат.
+Итоговая версия проекта находится в ветке `main`. В проекте есть `Dockerfile`, `.dockerignore`, `compose.yaml`, `requirements.txt`, `knowledge/*.txt`, `store.py`, `rag.py`, `tools.py`, `check_models.py` и сертификат.
 
 ## Проверка на виртуальной машине
 
