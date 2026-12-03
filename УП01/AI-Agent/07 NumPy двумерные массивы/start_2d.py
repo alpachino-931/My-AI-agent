@@ -55,7 +55,7 @@ print(np.mean(stats))
 print(np.min(stats))
 print(np.max(stats))
 
-# axis=0 — по столбцам, axis=1 — по строкам
+# axis=0 - по столбцам, axis=1 - по строкам
 print(np.sum(stats, axis=0))
 print(np.sum(stats, axis=1))
 print(np.mean(stats, axis=0))

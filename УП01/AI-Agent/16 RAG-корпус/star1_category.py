@@ -25,4 +25,4 @@ for file_path in sorted(Path("corpus").glob("*.txt")):
     documents.append(document)
 
 for document in documents:
-    print(document["source"], "—", document["category"])
+    print(document["source"], "-", document["category"])

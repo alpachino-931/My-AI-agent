@@ -30,4 +30,4 @@ with open("corpus_summary.csv", "w", encoding="utf-8", newline="") as file:
 
 print("Файл corpus_summary.csv создан")
 for row in rows:
-    print(row["source"], "—", row["category"], "—", row["chars"])
+    print(row["source"], "-", row["category"], "-", row["chars"])

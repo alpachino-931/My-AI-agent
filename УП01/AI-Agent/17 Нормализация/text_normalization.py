@@ -25,7 +25,7 @@ def normalize_text(text: str, drop_service_lines: bool = False) -> str:
 
 
 def normalize_text_case_insensitive(text: str) -> str:
-    """Удаляет дубли без учёта регистра, сохраняя первый исходный вариант."""
+    """Удаляет дубли без учета регистра, сохраняя первый исходный вариант."""
     clean_lines = []
     seen = set()
     for line in text.splitlines():

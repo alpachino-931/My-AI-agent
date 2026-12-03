@@ -1,4 +1,4 @@
-"""День 19, звёздочка 3: сохранение embeddings в JSON-файл.
+"""День 19, звездочка 3: сохранение embeddings в JSON-файл.
 
 В файле embeddings.json лежит список объектов
 {source, chunk_id, text, embedding}. Значения вектора округлены

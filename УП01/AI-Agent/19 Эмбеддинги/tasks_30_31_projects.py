@@ -4,12 +4,12 @@ from embeddings import load_chunks, load_embedder, search
 
 embedder = load_embedder()
 
-print("--- Задание 30. Поиск по трём темам ---")
+print("--- Задание 30. Поиск по трем темам ---")
 chunks = [
     {"source": "python.txt", "chunk_id": 0, "text": "Списки в Python создаются через квадратные скобки."},
     {"source": "python.txt", "chunk_id": 1, "text": "Функция print() выводит текст на экран."},
     {"source": "git.txt", "chunk_id": 0, "text": "git commit сохраняет изменения в истории."},
-    {"source": "git.txt", "chunk_id": 1, "text": "git branch создаёт отдельную ветку."},
+    {"source": "git.txt", "chunk_id": 1, "text": "git branch создает отдельную ветку."},
     {"source": "pandas.txt", "chunk_id": 0, "text": "DataFrame хранит табличные данные."},
     {"source": "pandas.txt", "chunk_id": 1, "text": "Pandas читает CSV через read_csv()."},
 ]

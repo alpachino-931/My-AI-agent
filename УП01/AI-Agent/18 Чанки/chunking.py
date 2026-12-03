@@ -19,7 +19,7 @@ def split_with_overlap(
     overlap: int,
     minimum_length: int = 30,
 ) -> List[str]:
-    """Разбиение с перекрытием, обрезкой краёв и отбрасыванием коротких чанков."""
+    """Разбиение с перекрытием, обрезкой краев и отбрасыванием коротких чанков."""
     if chunk_size <= 0:
         raise ValueError("chunk_size должен быть больше 0")
     if overlap < 0:

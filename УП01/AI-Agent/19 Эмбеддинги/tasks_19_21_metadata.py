@@ -19,7 +19,7 @@ chunks = [
     {
         "source": "pandas.txt",
         "chunk_id": 0,
-        "text": "DataFrame — основная таблица Pandas.",
+        "text": "DataFrame - основная таблица Pandas.",
     },
 ]
 for chunk in chunks:

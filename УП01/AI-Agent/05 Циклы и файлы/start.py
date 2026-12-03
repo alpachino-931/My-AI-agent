@@ -13,9 +13,9 @@ for language in languages:
 scores = [45, 78, 91, 53]
 for score in scores:
     if score >= 60:
-        print(score, "— зачет")
+        print(score, "- зачет")
     else:
-        print(score, "— незачет")
+        print(score, "- незачет")
 
 # range(): начало, конец (не включается), шаг
 for number in range(1, 6):

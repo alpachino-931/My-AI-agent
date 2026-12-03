@@ -10,7 +10,7 @@ print("--- Задание 14. Три чанка ---")
 chunks = [
     "Списки Python создаются с помощью квадратных скобок.",
     "Git commit сохраняет изменения в истории.",
-    "DataFrame — основная таблица Pandas.",
+    "DataFrame - основная таблица Pandas.",
 ]
 for index, chunk in enumerate(chunks):
     print(index, chunk)

@@ -7,7 +7,7 @@ from embeddings import load_embedder
 embedder = load_embedder()
 
 print("--- Задание 8. Embedding одного предложения ---")
-text = "Python — язык программирования"
+text = "Python - язык программирования"
 embedding = embedder.encode(text)
 print("Текст:", text)
 

@@ -1,4 +1,4 @@
-"""День 17, звёздочка 2: CSV-отчёт по нормализации корпуса."""
+"""День 17, звездочка 2: CSV-отчет по нормализации корпуса."""
 
 import csv
 from pathlib import Path
@@ -23,6 +23,6 @@ with open("corpus_report.csv", "w", encoding="utf-8", newline="") as report:
     writer.writeheader()
     writer.writerows(rows)
 
-print("CSV-отчёт создан: corpus_report.csv")
+print("CSV-отчет создан: corpus_report.csv")
 for row in rows:
     print(row)

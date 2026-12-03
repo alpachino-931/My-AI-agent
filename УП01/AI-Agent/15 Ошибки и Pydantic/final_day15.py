@@ -1,4 +1,4 @@
-"""День 15, задание 30: надёжный LLM-анализатор ошибок в коде.
+"""День 15, задание 30: надежный LLM-анализатор ошибок в коде.
 
 Программа:
 1. безопасно получает ключ из .env (ключ не печатается и не логируется);
@@ -111,8 +111,8 @@ def main() -> None:
             result_file.write(f"Причина: {parsed.cause}\n")
             result_file.write(f"Исправление: {parsed.fix}\n")
             result_file.write(f"Совет: {parsed.advice}\n")
-        logging.info("Результат сохранён в result.txt")
-        print(f"\nРезультат сохранён в {RESULT_FILE.name}")
+        logging.info("Результат сохранен в result.txt")
+        print(f"\nРезультат сохранен в {RESULT_FILE.name}")
     except Exception as error:
         logging.error("Ошибка structured output: %s", error)
         print("Не удалось получить структурированный ответ. Попробуйте позже.")

@@ -76,14 +76,14 @@ def main() -> None:
             try:
                 raw = input("Вы: ")
             except (EOFError, KeyboardInterrupt):
-                print("\nДиалог завершён.")
+                print("\nДиалог завершен.")
                 break
 
             user_text = raw.strip()
             command = user_text.lower()
 
             if command in ("выход", "exit", "quit"):
-                print("Диалог завершён.")
+                print("Диалог завершен.")
                 break
 
             if not user_text:

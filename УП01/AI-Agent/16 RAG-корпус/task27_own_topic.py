@@ -25,4 +25,4 @@ for file_path in sorted(corpus_dir.glob("*.txt")):
 print("Тема: Git")
 print("Документов:", len(documents))
 for document in documents:
-    print(document["source"], "—", len(document["text"]), "символов")
+    print(document["source"], "-", len(document["text"]), "символов")

@@ -18,7 +18,7 @@ print("Было:", repr(text))
 print("Стало:", repr(" ".join(text.split())))
 
 print("\n--- Задание 4. Функция clean_line() ---")
-print(clean_line("  Python\t—   язык  "))
+print(clean_line("  Python\t-   язык  "))
 
 print("\n--- Задание 5. splitlines() ---")
 multi = "Первая строка\nВторая строка\nТретья строка"
@@ -39,7 +39,7 @@ result = "\n".join(clean_lines)
 print(repr(result))
 
 print("\n--- Задание 8. Сравнение до и после ---")
-dirty = "  Python   —  язык.\t\n\n  Python   —  язык.\n  Списки   хранят  элементы.  "
+dirty = "  Python   -  язык.\t\n\n  Python   -  язык.\n  Списки   хранят  элементы.  "
 print("Исходный текст:")
 print(dirty)
 print("Очищенный текст:")

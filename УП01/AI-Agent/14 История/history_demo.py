@@ -2,7 +2,7 @@
 
 Скрипт показывает:
 1. как выглядит список messages из ролей system / user / assistant;
-2. как растёт длина истории после каждого обмена;
+2. как растет длина истории после каждого обмена;
 3. как работают команды, пустой ввод и цикл диалога;
 4. как ограничивается размер истории (system + последние max_pairs пар).
 
@@ -27,7 +27,7 @@ def show_history(messages: List[ChatMessage], title: str) -> None:
 
 
 def message_text(message: ChatMessage) -> str:
-    """Возвращает текст сообщения (в этой версии gigachat content — список частей)."""
+    """Возвращает текст сообщения (в этой версии gigachat content - список частей)."""
     content = message.content
     if isinstance(content, str):
         return content
@@ -62,7 +62,7 @@ messages.append(ChatMessage(role="user", content="А как проверить �
 messages.append(
     ChatMessage(
         role="assistant",
-        content="Тестовый ответ без API: сравнить делитель с нулём через if.",
+        content="Тестовый ответ без API: сравнить делитель с нулем через if.",
     )
 )
 show_history(messages, "Два полных обмена")
@@ -128,4 +128,4 @@ print(f"  Первая пара удалена: {message_text(trimmed[1]) == 'В
 print(f"  Сохранены пары 2, 3, 4: {[message_text(m) for m in trimmed[1:]] == ['Вопрос 2', 'Ответ 2', 'Вопрос 3', 'Ответ 3', 'Вопрос 4', 'Ответ 4']}")
 print(f"  Порядок user/assistant не нарушен: {[m.role for m in trimmed[1:]] == ['user', 'assistant'] * 3}")
 
-print("\nИтог: при max_pairs = 3 в истории остаётся не больше 7 сообщений.")
+print("\nИтог: при max_pairs = 3 в истории остается не больше 7 сообщений.")

@@ -2,7 +2,7 @@
 
 from chunking import split_with_overlap
 
-text = "  Python — язык программирования.   Переменные хранят значения.  "
+text = "  Python - язык программирования.   Переменные хранят значения.  "
 
 print("--- Задание 9. strip() ---")
 chunk = text[0:30]
@@ -15,7 +15,7 @@ print([part for part in parts if part.strip() != ""])
 
 print("\n--- Задание 11. minimum_length = 20 ---")
 long_text = (
-    "Python — язык программирования. Функции объявляются через def. "
+    "Python - язык программирования. Функции объявляются через def. "
     "Списки хранят элементы. Конец."
 )
 raw_chunks = [

@@ -5,7 +5,7 @@ from embeddings import load_embedder
 embedder = load_embedder()
 
 print("--- Задание 26. Ошибка вызова encode ---")
-text = "Python — язык программирования"
+text = "Python - язык программирования"
 try:
     wrong = embedder.encode[text]
 except TypeError as error:
@@ -27,7 +27,7 @@ print("chunk_index = best_index:", best_index)
 
 print("\n--- Задание 28. Разные модели ---")
 print("Чанки и вопрос должны быть закодированы одной моделью.")
-print("У разных моделей свои размерности и своё векторное пространство,")
+print("У разных моделей свои размерности и свое векторное пространство,")
 print("поэтому cosine similarity между ними теряет смысл.")
 
 print("\n--- Задание 29. Ошибка метаданных ---")

@@ -14,7 +14,7 @@ last = split_into_chunks(text, 7)[-1]
 print("Последний чанк:", last, "длина:", len(last))
 
 print("\n--- Задание 4. Функция split_into_chunks() ---")
-print(split_into_chunks("Python — язык программирования.", 10))
+print(split_into_chunks("Python - язык программирования.", 10))
 
 print("\n--- Задание 5. Шаг при overlap ---")
 chunk_size, overlap = 100, 20

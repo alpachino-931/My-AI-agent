@@ -6,10 +6,10 @@
 3. убирает лишние пробелы внутри строк;
 4. удаляет пустые строки и точные дубли строк;
 5. сохраняет исходный регистр текста;
-6. создаёт папку normalized/ и сохраняет файлы под теми же именами;
-7. выводит размер до и после, общий объём и процент сокращения;
+6. создает папку normalized/ и сохраняет файлы под теми же именами;
+7. выводит размер до и после, общий объем и процент сокращения;
 8. проверяет, что после очистки не появилось пустых документов;
-9. пишет CSV-отчёт и список коротких файлов (задания со звёздочкой).
+9. пишет CSV-отчет и список коротких файлов (задания со звездочкой).
 """
 
 import csv
@@ -69,8 +69,8 @@ total_percent = (total_before - total_after) / total_before * 100 if total_befor
 print("-" * 52)
 print(f"{'Всего':<24}{total_before:>5}{total_after:>8}{total_percent:>10.1f}%")
 print(f"Документов обработано: {len(files)}")
-print(f"Общий объём до: {total_before} символов")
-print(f"Общий объём после: {total_after} символов")
+print(f"Общий объем до: {total_before} символов")
+print(f"Общий объем после: {total_after} символов")
 print(f"Процент сокращения: {round(total_percent, 1)}%")
 
 empty_files = [path.name for path in OUTPUT_DIR.glob("*.txt") if path.read_text(encoding="utf-8").strip() == ""]
@@ -83,7 +83,7 @@ with open(CSV_FILE, "w", encoding="utf-8", newline="") as report:
     writer.writeheader()
     writer.writerows(rows)
 
-print(f"\nCSV-отчёт сохранён в {CSV_FILE.name}")
+print(f"\nCSV-отчет сохранен в {CSV_FILE.name}")
 if short_files:
     print("Файлы короче 50 символов:", ", ".join(short_files))
 else:

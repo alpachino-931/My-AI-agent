@@ -14,7 +14,7 @@
 
 Папка проекта: `/home/student/Рабочий стол/Efim/obraz/AI-Practice/УП01/AI-Agent`.
 
-Файл запуска: `Итоговый агент/agent.py`. Я нашел его по README, без устной подсказки.
+Файл запуска: `Итоговый агент/agent.py` и нашел его по README, без устной подсказки.
 
 requirements.txt: есть. В нем записаны gigachat 0.2.4, python-dotenv 1.0.1, numpy 1.24.4.
 
@@ -22,7 +22,7 @@ README.md: есть, в папке агента.
 
 .env.example: есть, с переменными `GIGACHAT_CREDENTIALS` и `GIGACHAT_SCOPE`.
 
-.venv: есть. Я создал его командой `python3 -m venv .venv` и установил зависимости из requirements.txt.
+.venv: есть и создал его командой `python3 -m venv .venv` и установил зависимости из requirements.txt.
 
 ИИ-модель и способ доступа: GigaChat-2, внешний API Сбера через библиотеку gigachat. Локальная модель не используется.
 

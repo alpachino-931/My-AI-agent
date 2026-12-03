@@ -3,7 +3,7 @@
 from text_normalization import SERVICE_LINES, clean_line, normalize_text
 
 print("--- Задание 9. Точный дубль ---")
-lines = ["Python — язык.", "Списки хранят элементы.", "Python — язык."]
+lines = ["Python - язык.", "Списки хранят элементы.", "Python - язык."]
 unique_lines = []
 for line in lines:
     if line not in unique_lines:
@@ -11,25 +11,25 @@ for line in lines:
 print(unique_lines)
 
 print("\n--- Задание 10. Сохранение порядка ---")
-print("Порядок сохранён:", unique_lines == ["Python — язык.", "Списки хранят элементы."])
+print("Порядок сохранен:", unique_lines == ["Python - язык.", "Списки хранят элементы."])
 
 print("\n--- Задание 11. Повтор с разным регистром ---")
 print("Python".lower() == "python".lower())
-print("Исходный текст не изменяем:", "Python и python — разные записи.")
+print("Исходный текст не изменяем:", "Python и python - разные записи.")
 
 print("\n--- Задание 12. Список служебных строк ---")
 print(SERVICE_LINES)
 
-print("\n--- Задание 13. Проверка без учёта регистра ---")
+print("\n--- Задание 13. Проверка без учета регистра ---")
 for line in ["Черновик", "ЧЕРНОВИК", "Служебная копия", "Полезная строка"]:
     normalized = clean_line(line).lower()
     print(f"{line!r}: удалить = {normalized in SERVICE_LINES}")
 
-print("\n--- Задание 14. Похожая полезная строка остаётся ---")
+print("\n--- Задание 14. Похожая полезная строка остается ---")
 text = "\n".join([
     "Черновик",
     "Полезная строка про черновик документа.",
     "Служебная копия",
-    "Python — язык программирования.",
+    "Python - язык программирования.",
 ])
 print(normalize_text(text, drop_service_lines=True))

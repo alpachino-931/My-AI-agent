@@ -1,6 +1,6 @@
 """Эмбеддинги для Дня 19.
 
-Основной путь — Sentence Transformers с мультиязычной моделью.
+Основной путь - Sentence Transformers с мультиязычной моделью.
 Если библиотека или модель не подготовлены на учебном ПК, используется
 резервный учебный эмбеддер на хешах слов и символьных n-грамм. Он не
 заменяет нейросетевую модель по качеству, но позволяет отработать весь
@@ -30,7 +30,7 @@ class HashEmbedder:
 
     @staticmethod
     def _features(text: str) -> Dict[str, float]:
-        text = text.lower().replace("ё", "е")
+        text = text.lower().replace("е", "е")
         features: Dict[str, float] = {}
 
         for token in _WORD_RE.findall(text):
@@ -100,7 +100,7 @@ class Embedder:
 
 
 def load_embedder(verbose: bool = True) -> Embedder:
-    """Загружает SentenceTransformer, а при недоступности — резервный вариант."""
+    """Загружает SentenceTransformer, а при недоступности - резервный вариант."""
     try:
         from sentence_transformers import SentenceTransformer
 
@@ -160,7 +160,7 @@ def load_chunks(chunks_dir: str = "chunks", summary_file: str = "chunks_summary.
 
 
 def ask_questions(default_questions: List[str]) -> List[str]:
-    """Спрашивает вопросы через input(); без терминала берёт готовые."""
+    """Спрашивает вопросы через input(); без терминала берет готовые."""
     if not sys.stdin.isatty():
         print("Интерактивный ввод недоступен: используются готовые вопросы.")
         return list(default_questions)
@@ -168,7 +168,7 @@ def ask_questions(default_questions: List[str]) -> List[str]:
     questions = []
     for number, default in enumerate(default_questions, start=1):
         try:
-            answer = input(f"Вопрос {number} (Enter — «{default}»): ").strip()
+            answer = input(f"Вопрос {number} (Enter - «{default}»): ").strip()
         except (EOFError, KeyboardInterrupt):
             answer = ""
         questions.append(answer or default)

@@ -19,7 +19,7 @@ with open("group_report.txt", "w", encoding="utf-8") as file:
             result = "незачет"
             failed = failed + 1
 
-        file.write(names[i] + " — " + str(scores[i]) + " — " + result + "\n")
+        file.write(names[i] + " - " + str(scores[i]) + " - " + result + "\n")
 
     file.write("Зачет: " + str(passed) + "\n")
     file.write("Незачет: " + str(failed) + "\n")
