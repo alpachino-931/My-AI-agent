@@ -125,3 +125,16 @@ sudo docker start -ai my-ai-run
 ```
 
 После проверки я удаляю только свой контейнер командой `sudo docker rm my-ai-run`. Массовую очистку Docker не применяю. Результаты сборки и испытаний описаны в `УП04/День_07/README.md` и `УП04/День_08/README.md`.
+
+## Запуск через Compose
+
+Я также описал запуск в `compose.yaml`. Файл лежит рядом с Dockerfile и использует локальный `.env` через `env_file`, не копируя ключ в образ:
+
+```
+sudo docker compose config --quiet
+sudo docker compose build
+sudo docker compose run --rm agent
+sudo docker compose down
+```
+
+В неинтерактивном терминале я добавляю флаг `-T` к `docker compose run`. Повторный запуск создает новый контейнер, а `down` удаляет только контейнеры и сеть текущего проекта. Подробности в `УП04/День_09/README.md` и `УП04/День_10/README.md`.
