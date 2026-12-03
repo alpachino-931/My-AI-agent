@@ -8,3 +8,5 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 *.log
+chat_history.txt
+knowledge_base.db*
